@@ -1,0 +1,27 @@
+schema_version = "1.0.0"
+
+id = "timelender"
+version = "1.0.0"
+name = "TimeLender"
+tagline = "Counts the time you actually work on each project"
+maintainer = "gegirti"
+type = "add-on"
+website = "https://github.com/gegirti/timelender"
+tags = ["System", "User Interface"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Keep the work history and export timesheets"
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/.gitignore",
+  "/tests/",
+  "/tools/",
+  "/docs/",
+  "/dist/",
+  "/*.zip",
+]
