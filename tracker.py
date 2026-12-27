@@ -100,7 +100,7 @@ class TIMELENDER_OT_probe(bpy.types.Operator):
 
 
 def _probe():
-    # Before 5.1 the public bpy.ops wrapper also forces a view-layer update, which
+    # In older versions the public bpy.ops wrapper also forces a view-layer update, which
     # runs every add-on's depsgraph handlers. Skip it where the direct call exists.
     call = vars(bpy.ops).get("_op_call")
     if call is not None:
@@ -543,9 +543,10 @@ def reconnect():
     T.close_file()
     old, T.ledger = T.ledger, None
     T.connect()
-    old.close()
     T.known = False
     T._commit_project()
+    T.ledger.merge_times(T.project["id"], old.times(T.project["id"]))
+    old.close()
     T.dirty()
 
 

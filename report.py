@@ -151,7 +151,7 @@ def html(blocks, rate=0.0, currency="$", goal=0.0, game=True, now=None):
                  for b in blocks if b["day"].startswith(f"{today:%Y-%m}"))
     tiles = [("All time", _hm(total)), ("This month", _hm(month))]
     if earned > 0:
-        tiles.append(("Earned this month", f"{currency}{earned:,.0f}"))
+        tiles.append(("Earned in month", f"{currency}{earned:,.0f}"))
     if days:
         tiles.append(("Average day", _hm(total / len(days))))
     if game and days:
@@ -187,7 +187,7 @@ _PAGE = """<!DOCTYPE html>
 main{max-width:1000px;margin:0 auto;padding:32px 20px 64px}h1{font-size:22px;margin:0}h2{font-size:15px;margin:0 0 14px}
 header p{margin:2px 0 22px;color:var(--dim)}section{background:var(--card);border-radius:10px;padding:20px;margin-top:16px;overflow-x:auto}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
-.tile{background:var(--card);border-radius:10px;padding:14px 16px}.tile span{display:block;color:var(--dim);font-size:12px}.tile b{font-size:22px;font-weight:600}
+.tile{background:var(--card);border-radius:10px;padding:14px 12px}.tile span{display:block;color:var(--dim);font-size:12px}.tile b{font-size:20px;font-weight:600;white-space:nowrap}
 svg{display:block;width:100%;min-width:640px;height:auto}svg text{font-size:11px;fill:var(--dim)}svg text.ink{fill:var(--ink)}
 .grid{stroke:var(--grid)}.axis{stroke:var(--axis)}.goal{stroke:var(--dim);stroke-width:1.5;stroke-dasharray:6 4}
 .mark{fill:var(--mark)}.hit{fill:transparent}.hit:hover{fill:var(--ink);fill-opacity:.06}

@@ -1,26 +1,6 @@
-# TimeLender TODO List 🚀
+# TODO
 
-This is a tracking list for the alpha development of TimeLender.
-
-## Persistence & Data
-- [x] **Save time within .blend file**: Store elapsed time in Scene or Custom Properties so it persists across sessions.
-- [ ] **Project name tracking**: Automatically associate time with the filename.
-- [ ] **Automated saving**: Periodic save of the timer state to avoid loss on crash.
-
-## UI/UX Improvements
-- [x] **UI Location Settings**: Allow users to choose where the timer appears (Topbar Left, Topbar Right, Sidebar only, or Status Bar).
-- [ ] **Revise Location Settings**: Better places will be decided.
-- [ ] **Customizable Icons**: Option to change the timer icon or use text-only labels.
-- [ ] **Themes**: Color coding for running/paused states.
-- [ ] **Compact Mode**: Minimalist version of the timer for small screens.
-
-## Workflow Features
-- [ ] **Auto-Pause on Inactivity**: Detect when the user hasn't interacted with Blender for X minutes and pause the timer.
-- [x] **Session Logs**: View history of previous sessions within the sidebar.
-- [x] **Export to CSV**: Support for exporting time data for billing or tracking.
-- [ ] **Multi-file aggregation**: Track total time across various project files.
-
-## Technical Tasks
-- [ ] Refactor modal to handle multiple window events better.
-- [ ] Improve performance of UI redrawing.
-- [ ] Add unit tests for time formatting logic.
+- [ ] Edit or delete single blocks of work from Blender
+- [ ] Round timesheets to billing increments (6 or 15 minutes)
+- [ ] Import the event log of 0.x files
+- [ ] Publish on extensions.blender.org. Their rules ask add-ons to keep data in `bpy.utils.extension_path_user`, which is separate for each Blender version, so the history folder would need a look

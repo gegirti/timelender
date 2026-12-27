@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS block(
     start REAL NOT NULL, end REAL NOT NULL, seconds REAL NOT NULL,
     task TEXT NOT NULL DEFAULT '', kind TEXT NOT NULL DEFAULT 'work');
 CREATE INDEX IF NOT EXISTS block_day ON block(day, seconds);
-CREATE INDEX IF NOT EXISTS block_project ON block(project, seconds);
+CREATE INDEX IF NOT EXISTS block_project ON block(project, end, seconds);
 CREATE TABLE IF NOT EXISTS elsewhere(
     project TEXT NOT NULL, machine TEXT NOT NULL, seconds REAL NOT NULL,
     stamp REAL NOT NULL, PRIMARY KEY(project, machine));
@@ -156,12 +156,12 @@ class Ledger:
         return dict(self.db.execute(
             "SELECT day, SUM(seconds) FROM block WHERE id IS NOT ? GROUP BY day", (skip,)).fetchall())
 
-    def projects(self, since="0000", limit=-1):
-        """Projects with time since `since`, most recently worked on first."""
+    def projects(self, limit):
+        """Most recently worked on first."""
         return [dict(r) for r in self.db.execute(
-            "SELECT p.*, SUM(b.seconds) AS seconds, MAX(b.end) AS last FROM block b "
-            "JOIN project p ON p.id=b.project WHERE b.day>=? GROUP BY p.id ORDER BY last DESC LIMIT ?",
-            (since, limit))]
+            "SELECT p.*, b.seconds, b.last FROM (SELECT project, SUM(seconds) AS seconds, MAX(end) AS last "
+            "FROM block GROUP BY project ORDER BY last DESC LIMIT ?) b JOIN project p ON p.id=b.project "
+            "ORDER BY b.last DESC", (limit,))]
 
     def blocks(self, first="0000", last="9999", pid=None):
         return [dict(r) for r in self.db.execute(

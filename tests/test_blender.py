@@ -256,6 +256,15 @@ class FileTest(unittest.TestCase):
         self.assertEqual(bpy.ops.timelender.export('EXEC_DEFAULT', filepath=out, scope='ALL'), {'FINISHED'})
         self.assertTrue(os.path.getsize(out))
 
+    def test_changing_the_history_folder_keeps_the_total(self):
+        self.save("a.blend")
+        work(60)
+        os.environ["TIMELENDER_DATA"] = self.path("elsewhere")
+        tr.reconnect()
+        self.assertEqual(total(), 60)
+        work(11)
+        self.assertEqual(total(), 70)
+
     def test_register_cycle(self):
         for _ in range(3):
             addon_utils.disable("timelender")
